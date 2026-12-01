@@ -1,0 +1,451 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — PerishableAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4FDBC8',
+        'on-primary': '#003731',
+        'primary-container': '#14B8A6',
+        'on-primary-container': '#00201C',
+        'secondary': '#4EDEA3',
+        'on-secondary': '#003824',
+        'secondary-container': '#00A572',
+        'on-secondary-container': '#002114',
+        'tertiary': '#FFB59E',
+        'on-tertiary': '#5E1800',
+        'tertiary-container': '#7C2D11',
+        'on-tertiary-container': '#FFDBD0',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FBBF24',
+        'on-warning': '#151B2B',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FDE68A',
+        'success': '#34D399',
+        'on-success': '#002114',
+        'success-container': '#064E3B',
+        'on-success-container': '#A7F3D0',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#080E1D',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#3C4947',
+        'on-surface-variant': '#AEB4C5',
+        'outline': '#859490',
+        'outline-variant': '#2A3040',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#151B2B',
+        'inverse-primary': '#006B5F',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  (function initPerishableAITheme() {
+    var STORAGE_KEY = 'perishableai-theme';
+    var LIGHT_CSS = [
+      'html.light { color-scheme: light; }',
+      'html.light body, html.light .bg-surface, html.light .bg-background { background-color: #F4F7FB !important; color: #0F172A !important; }',
+      'html.light .bg-surface-dim, html.light .bg-surface-container-lowest { background-color: #FFFFFF !important; }',
+      'html.light .bg-surface-container-low { background-color: #FFFFFF !important; }',
+      'html.light .bg-surface-container { background-color: #EEF2F7 !important; }',
+      'html.light .bg-surface-container-high { background-color: #E4EBF3 !important; }',
+      'html.light .bg-surface-container-highest { background-color: #DAE3EE !important; }',
+      'html.light .bg-surface-bright { background-color: #CBD5E1 !important; }',
+      'html.light .bg-scrim\\/60 { background-color: rgba(15, 23, 42, 0.35) !important; }',
+      'html.light .text-on-surface, html.light .text-on-background { color: #0F172A !important; }',
+      'html.light .text-on-surface-variant { color: #475569 !important; }',
+      'html.light .placeholder-on-surface-variant::placeholder { color: #64748B !important; }',
+      'html.light .border-outline-variant { border-color: #D5DFEB !important; }',
+      'html.light .divide-outline-variant > :not([hidden]) ~ :not([hidden]) { border-color: #D5DFEB !important; }',
+      'html.light .text-primary { color: #0F766E !important; }',
+      'html.light .bg-primary { background-color: #0F766E !important; }',
+      'html.light .text-on-primary { color: #FFFFFF !important; }',
+      'html.light .border-primary { border-color: #0F766E !important; }',
+      'html.light .bg-primary-container { background-color: #0D9488 !important; }',
+      'html.light .text-on-primary-container { color: #FFFFFF !important; }',
+      'html.light .bg-primary\\/15 { background-color: rgba(15, 118, 110, 0.12) !important; }',
+      'html.light .bg-primary\\/10 { background-color: rgba(15, 118, 110, 0.08) !important; }',
+      'html.light .text-secondary { color: #059669 !important; }',
+      'html.light .bg-secondary { background-color: #059669 !important; }',
+      'html.light .text-on-secondary { color: #FFFFFF !important; }',
+      'html.light .bg-success { background-color: #10B981 !important; }',
+      'html.light .bg-success-container { background-color: #DCFCE7 !important; }',
+      'html.light .text-on-success-container { color: #166534 !important; }',
+      'html.light .bg-warning-container { background-color: #FEF3C7 !important; }',
+      'html.light .text-on-warning-container { color: #92400E !important; }',
+      'html.light .text-warning { color: #D97706 !important; }',
+      'html.light .bg-warning { background-color: #D97706 !important; }',
+      'html.light .bg-error-container { background-color: #FEE2E2 !important; }',
+      'html.light .text-on-error-container { color: #991B1B !important; }',
+      'html.light .text-error { color: #DC2626 !important; }',
+      'html.light .hover\\:bg-surface-container:hover { background-color: #E8EEF6 !important; }',
+      'html.light .hover\\:bg-surface-container-high:hover { background-color: #DCE5F0 !important; }',
+      'html.light .hover\\:bg-surface-container-highest:hover { background-color: #CFDCEB !important; }',
+      'html.light .hover\\:bg-primary-container:hover { background-color: #0D9488 !important; }',
+      'html.light .hover\\:text-on-surface:hover { color: #0F172A !important; }',
+      'html.light .hover\\:text-primary:hover { color: #0F766E !important; }',
+      'html.light input, html.light select, html.light textarea { color-scheme: light; }',
+      'html.light [data-component-id="card-elevated"] { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }'
+    ].join('\n');
+
+    if (!document.getElementById('perishableai-light-theme')) {
+      var style = document.createElement('style');
+      style.id = 'perishableai-light-theme';
+      style.textContent = LIGHT_CSS;
+      document.head.appendChild(style);
+    }
+
+    function syncCharts(mode) {
+      if (typeof window.Chart === 'undefined' || !window.Chart.instances) return;
+      var isLight = mode === 'light';
+      var tickColor = isLight ? '#475569' : '#AEB4C5';
+      var gridColor = isLight ? 'rgba(148, 163, 184, 0.25)' : 'rgba(42, 48, 64, 0.6)';
+      var donutBorder = isLight ? '#FFFFFF' : '#151B2B';
+      Object.values(window.Chart.instances).forEach(function (chart) {
+        if (!chart || !chart.options) return;
+        if (chart.options.plugins && chart.options.plugins.legend && chart.options.plugins.legend.labels) {
+          chart.options.plugins.legend.labels.color = tickColor;
+        }
+        if (chart.options.scales) {
+          Object.values(chart.options.scales).forEach(function (scale) {
+            if (scale.ticks) scale.ticks.color = tickColor;
+            if (scale.grid) scale.grid.color = gridColor;
+          });
+        }
+        if (chart.config && chart.config.type === 'doughnut' && chart.data && chart.data.datasets) {
+          chart.data.datasets.forEach(function (ds) { ds.borderColor = donutBorder; });
+        }
+        chart.update('none');
+      });
+    }
+
+    function updateToggleUI(mode) {
+      var isLight = mode === 'light';
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.setAttribute('aria-label', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+        btn.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+        btn.innerHTML = '<i data-lucide="' + (isLight ? 'moon' : 'sun') + '" class="w-4 h-4"></i>' +
+          '<span class="hidden sm:inline font-label text-label-md">' + (isLight ? 'Dark' : 'Light') + '</span>';
+        if (typeof window.lucide !== 'undefined') window.lucide.createIcons();
+      }
+      var sel = document.getElementById('settings-theme-select');
+      if (sel) sel.value = mode;
+    }
+
+    window.getThemeMode = function () {
+      try { return localStorage.getItem(STORAGE_KEY) || 'dark'; } catch (e) { return 'dark'; }
+    };
+
+    window.applyThemeMode = function (mode) {
+      var next = mode === 'light' ? 'light' : 'dark';
+      document.documentElement.classList.toggle('light', next === 'light');
+      document.documentElement.classList.toggle('dark', next === 'dark');
+      try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+      updateToggleUI(next);
+      syncCharts(next);
+      window.dispatchEvent(new CustomEvent('perishableai-theme-change', { detail: { mode: next } }));
+    };
+
+    window.toggleThemeMode = function () {
+      window.applyThemeMode(window.getThemeMode() === 'light' ? 'dark' : 'light');
+    };
+
+    var initial = window.getThemeMode();
+    document.documentElement.classList.toggle('light', initial === 'light');
+    document.documentElement.classList.toggle('dark', initial === 'dark');
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var current = window.getThemeMode();
+      updateToggleUI(current);
+      setTimeout(function () { syncCharts(current); }, 0);
+    });
+  })();
+}
+
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Commissioner:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div id="app-shell" class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-scrim/60 z-30 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between transition-all duration-surface-enter ease-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <a href="../executive-dashboard/ExecutiveDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-8 h-8 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><i data-lucide="sprout" class="w-4 h-4"></i></span>
+            <span class="sidebar-label font-headline text-title-lg text-on-surface truncate">PerishableAI</span>
+          </a>
+          <button type="button" onclick="toggleSidebarCollapse()" aria-label="Toggle sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><i data-lucide="panel-left-close" class="w-4 h-4"></i></button>
+          <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close navigation" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+
+        <nav aria-label="Primary" class="p-gutter-sm flex flex-col gap-gutter-md">
+          <div>
+            <p class="sidebar-label px-gutter-sm mb-gutter-xs font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Overview</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="../executive-dashboard/ExecutiveDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Executive Dashboard</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="sidebar-label px-gutter-sm mb-gutter-xs font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Inventory</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="../inventory-management/InventoryManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="package" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Inventory Management</span></a></li>
+              <li><a href="../product-intelligence/ProductIntelligence.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="scan-search" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Product Intelligence</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="sidebar-label px-gutter-sm mb-gutter-xs font-label text-label-sm text-on-surface-variant uppercase tracking-wider">AI Intelligence</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="../markdown-recommendations/MarkdownRecommendations.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><span class="flex items-center gap-gutter-sm min-w-0"><i data-lucide="tags" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Markdown Recommendations</span></span><span class="sidebar-label inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">14</span></a></li>
+              <li><a href="../uplift-modeling/UpliftModeling.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="git-compare-arrows" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Uplift Modeling</span></a></li>
+              <li><a href="../contextual-bandit/ContextualBandit.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="cpu" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Contextual Bandit Engine</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="sidebar-label px-gutter-sm mb-gutter-xs font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Analytics</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="../demand-sales-analytics/DemandSalesAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Demand &amp; Sales Analytics</span></a></li>
+              <li><a href="../optimization-simulator/OptimizationSimulator.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Optimization Simulator</span></a></li>
+              <li><a href="../reports-performance/ReportsPerformance.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg"><i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Reports &amp; Performance</span></a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="sidebar-label px-gutter-sm mb-gutter-xs font-label text-label-sm text-on-surface-variant uppercase tracking-wider">System</p>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm bg-surface-container-high text-primary border border-outline-variant font-label text-label-lg" aria-current="page"><i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span class="sidebar-label truncate">Settings</span></a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm p-gutter-sm rounded-sm bg-surface-container-low">
+          <div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary font-label text-label-md shrink-0">EV</div>
+          <div class="sidebar-label min-w-0 flex-1">
+            <p class="font-label text-label-lg text-on-surface truncate">Elena Vance</p>
+            <p class="font-body text-label-md text-on-surface-variant truncate">VP Retail Pricing</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 px-gutter-lg bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface"><i data-lucide="menu" class="w-4 h-4"></i></button>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-body-sm">
+            <span class="text-on-surface-variant hidden sm:inline">PerishableAI</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-variant hidden sm:inline"></i>
+            <span class="text-on-surface-variant hidden sm:inline">System</span>
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-on-surface-variant hidden sm:inline"></i>
+            <span class="font-label text-label-lg text-on-surface truncate">Settings</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="theme-toggle-btn" onclick="toggleThemeMode()" aria-label="Switch to Light Mode" title="Switch to Light Mode" class="inline-flex items-center justify-center gap-gutter-xs h-9 px-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change shrink-0">
+            <i data-lucide="sun" class="w-4 h-4"></i>
+            <span class="hidden sm:inline font-label text-label-md">Light</span>
+          </button>
+          <button type="button" onclick="saveSettings()" class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Save Changes</button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-[1100px] w-full mx-auto">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">System &amp; Store Settings</h1>
+          <p class="text-body-sm text-on-surface-variant">Manage user profile, store configuration, AI markdown guardrails, and team permissions.</p>
+        </div>
+
+        <!-- User Profile & Store Info -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-on-surface">User Profile</h2>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-on-surface-variant">Full Name</span>
+              <input type="text" value="Elena Vance" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-highest border border-outline-variant text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-on-surface-variant">Role</span>
+              <input type="text" value="VP Retail Pricing" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-highest border border-outline-variant text-body-md text-on-surface">
+            </label>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-on-surface">Store Information</h2>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-on-surface-variant">Store Name &amp; ID</span>
+              <input type="text" value="STR-NYC-042 · Manhattan Flagship" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-highest border border-outline-variant text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-on-surface-variant">Currency &amp; Timezone</span>
+              <input type="text" value="USD ($) · America/New_York (EST)" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-highest border border-outline-variant text-body-md text-on-surface">
+            </label>
+          </article>
+        </section>
+
+        <!-- AI Application Configuration & Notification Preferences -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-on-surface">Application Configuration (AI Guardrails)</h2>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-on-surface-variant">Maximum Allowed Auto-Markdown</span>
+              <select class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-highest border border-outline-variant text-body-md text-on-surface">
+                <option>30% Max Discount</option>
+                <option selected>40% Max Discount</option>
+                <option>50% Max Discount</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-on-surface-variant">Interface Theme</span>
+              <select id="settings-theme-select" onchange="applyThemeMode(this.value)" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-highest border border-outline-variant text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="dark">Dark Mode (Enterprise Navy)</option>
+                <option value="light">Light Mode (Clean Slate)</option>
+              </select>
+            </label>
+            <label class="flex items-center justify-between pt-gutter-xs">
+              <span class="text-body-md text-on-surface">Auto-apply recommendations ≥ 95% confidence</span>
+              <input type="checkbox" checked class="rounded-sm bg-surface-container-highest border-outline-variant text-primary focus:ring-primary">
+            </label>
+          </article>
+
+          <article class="bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-on-surface">Notification Settings</h2>
+            <label class="flex items-center justify-between">
+              <span class="text-body-md text-on-surface">Critical expiry alerts (≤24h remaining)</span>
+              <input type="checkbox" checked class="rounded-sm bg-surface-container-highest border-outline-variant text-primary focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between">
+              <span class="text-body-md text-on-surface">Bandit policy weight retrain digest</span>
+              <input type="checkbox" checked class="rounded-sm bg-surface-container-highest border-outline-variant text-primary focus:ring-primary">
+            </label>
+            <label class="flex items-center justify-between">
+              <span class="text-body-md text-on-surface">Daily waste reduction summary email</span>
+              <input type="checkbox" class="rounded-sm bg-surface-container-highest border-outline-variant text-primary focus:ring-primary">
+            </label>
+          </article>
+        </section>
+
+        <!-- User Management -->
+        <section class="bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">User Management</h2>
+            <span class="text-label-md text-on-surface-variant">3 active members</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th class="px-gutter-md py-gutter-sm text-label-md text-on-surface-variant">Member</th>
+                <th class="px-gutter-md py-gutter-sm text-label-md text-on-surface-variant">Role</th>
+                <th class="px-gutter-md py-gutter-sm text-label-md text-on-surface-variant">Access</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr><td class="px-gutter-md py-gutter-sm text-body-md">Elena Vance</td><td class="px-gutter-md py-gutter-sm text-body-sm text-on-surface-variant">VP Retail Pricing</td><td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-sm bg-primary/15 text-primary text-label-sm">Admin</span></td></tr>
+              <tr><td class="px-gutter-md py-gutter-sm text-body-md">Marcus Chen</td><td class="px-gutter-md py-gutter-sm text-body-sm text-on-surface-variant">Lead ML Scientist</td><td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface text-label-sm">Model Ops</span></td></tr>
+              <tr><td class="px-gutter-md py-gutter-sm text-body-md">Sophia Patel</td><td class="px-gutter-md py-gutter-sm text-body-sm text-on-surface-variant">Store Operations Manager</td><td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-high text-on-surface text-label-sm">Operator</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-gutter-md py-gutter-sm rounded bg-surface-container-highest border border-primary text-on-surface text-body-sm shadow-xl">Settings saved.</div>
+
+  <script>
+    function toggleSidebarCollapse() {
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('w-64'); sb.classList.toggle('w-[72px]');
+      document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden'));
+    }
+    function toggleMobileSidebar(open) {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebar-backdrop').classList.toggle('hidden', !open);
+    }
+    function saveSettings() {
+      const t = document.getElementById('toast');
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+
+
+</body></html>
